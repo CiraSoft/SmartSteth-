@@ -1,0 +1,18 @@
+
+python -m venv vSteth
+cd ~/vSteth
+source bin/activate
+
+python -m pip install librosa
+python -m pip install -U matplotlib
+pip --no-cache-dir install pandas
+pip install PyQt5
+pip install pyqt5 --config-settings --confirm-license= --verbose
+pip install PyQt6
+pip install PySide2
+pip install soundfile
+
+
+python -m venv vSteth
+source bin/activate
+python model_prediction.py
