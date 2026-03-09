@@ -1,866 +1,1197 @@
 <!DOCTYPE html>
 <html lang="sr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartSteth – Kompanijski Izveštaj 2024/25</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSteth – Kompanijski Izveštaj 2025/26</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  :root {
-    --accent: #b91d47; /* Medical Red / Crimson */
-    --accent-light: #fbebf0;
-    --teal: #2980b9; /* Medical Blue */
-    --dark: #111827;
-    --mid: #374151;
-    --muted: #6B7280;
-    --border: #D1D5DB;
-    --page-w: 210mm;
-    --page-h: 297mm;
-    --margin: 18mm;
-  }
+    :root {
+      --accent: #0284c7;
+      /* SmartSteth Blue */
+      --accent-light: rgba(2, 132, 199, 0.1);
+      --teal: #0284c7;
+      /* Lighter Blue */
+      --dark: #f8fafc;
+      /* Very Dark Slate */
+      --page-bg: #ffffff;
+      /* Slate 900 */
+      --mid: #f1f5f9;
+      /* Slate 700 */
+      --text-main: #0f172a;
+      /* Slate 50 */
+      --text-muted: #475569;
+      /* Slate 400 */
+      --border: rgba(0, 0, 0, 0.1);
+      --page-w: 210mm;
+      --page-h: 297mm;
+      --margin: 18mm;
+    }
 
-  body {
-    font-family: 'Inter', sans-serif;
-    font-size: 9.5pt;
-    color: var(--dark);
-    background: #e5e7eb;
-  }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 9.5pt;
+      color: var(--text-main);
+      background: var(--dark);
+    }
 
-  /* ── PAGE SHELL ── */
-  .page {
-    width: var(--page-w);
-    min-height: var(--page-h);
-    background: #fff;
-    margin: 10mm auto;
-    padding: var(--margin);
-    position: relative;
-    page-break-after: always;
-    box-shadow: 0 4px 24px rgba(0,0,0,.18);
-  }
+    /* ── PAGE SHELL ── */
+    .page {
+      width: var(--page-w);
+      min-height: var(--page-h);
+      background: var(--page-bg);
+      margin: 10mm auto;
+      padding: var(--margin);
+      position: relative;
+      page-break-after: always;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
 
-  /* ══════════════════════════════════════
+    /* ══════════════════════════════════════
      PAGE 1 – NASLOVNA STRANA
   ══════════════════════════════════════ */
-  .cover {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--page-h);
-    padding: var(--margin);
-    background: linear-gradient(160deg, #b91d47 0%, #8e1436 60%, #4a0d1e 100%);
-    color: #fff;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--page-h);
+      padding: var(--margin);
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+      color: var(--text-main);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
 
-  .cover::before {
-    content: '';
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 320px; height: 320px;
-    border-radius: 50%;
-    background: rgba(41, 128, 185, .22);
-  }
-  .cover::after {
-    content: '';
-    position: absolute;
-    bottom: -60px; left: -60px;
-    width: 240px; height: 240px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.06);
-  }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(41, 128, 185, .22);
+    }
 
-  .cover-logo-wrap {
-    background: rgba(255,255,255,.12);
-    border: 2px solid rgba(255,255,255,.3);
-    border-radius: 50%;
-    width: 120px; height: 120px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
-    backdrop-filter: blur(4px);
-  }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+    }
 
-  .cover-logo-icon {
-    font-size: 52px;
-    line-height: 1;
-  }
+    .cover-logo-wrap {
+      background: rgba(255, 255, 255, .8);
+      border: 2px solid rgba(0, 0, 0, .05);
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      backdrop-filter: blur(4px);
+    }
 
-  .cover h1 {
-    font-size: 42pt;
-    font-weight: 800;
-    letter-spacing: 4px;
-    margin-bottom: 6px;
-  }
+    .cover-logo-icon {
+      font-size: 52px;
+      line-height: 1;
+    }
 
-  .cover .tagline {
-    font-size: 11pt;
-    font-weight: 300;
-    color: rgba(255,255,255,.85);
-    letter-spacing: 1.5px;
-    margin-bottom: 32px;
-  }
+    .cover h1 {
+      font-size: 42pt;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 6px;
+    }
 
-  .cover-divider {
-    width: 60px; height: 3px;
-    background: var(--teal);
-    border-radius: 2px;
-    margin: 0 auto 32px;
-  }
+    .cover .tagline {
+      font-size: 11pt;
+      font-weight: 300;
+      color: rgba(0, 0, 0, .7);
+      letter-spacing: 1.5px;
+      margin-bottom: 32px;
+    }
 
-  .cover .badge {
-    background: rgba(255,255,255,.15);
-    border: 1px solid rgba(255,255,255,.3);
-    border-radius: 20px;
-    padding: 6px 20px;
-    font-size: 9pt;
-    font-weight: 500;
-    letter-spacing: .8px;
-    margin-bottom: 36px;
-    text-transform: uppercase;
-  }
+    .cover-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--teal);
+      border-radius: 2px;
+      margin: 0 auto 32px;
+    }
 
-  .cover-info-box {
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 12px;
-    padding: 22px 36px;
-    width: 100%;
-    max-width: 420px;
-    backdrop-filter: blur(4px);
-  }
+    .cover .badge {
+      background: rgba(0, 0, 0, .05);
+      border: 1px solid rgba(0, 0, 0, .1);
+      border-radius: 20px;
+      padding: 6px 20px;
+      font-size: 9pt;
+      font-weight: 500;
+      letter-spacing: .8px;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
 
-  .cover-info-box table { width: 100%; border-collapse: collapse; }
-  .cover-info-box td {
-    padding: 5px 8px;
-    font-size: 9pt;
-    vertical-align: top;
-    color: rgba(255,255,255,.9);
-  }
-  .cover-info-box td:first-child {
-    font-weight: 600;
-    color: #85C1E9;
-    white-space: nowrap;
-    padding-right: 14px;
-    width: 1%;
-  }
+    .cover-info-box {
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid rgba(0, 0, 0, .1);
+      border-radius: 12px;
+      padding: 22px 36px;
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(4px);
+    }
 
-  .cover-bottom {
-    position: absolute;
-    bottom: var(--margin);
-    left: 0; right: 0;
-    text-align: center;
-    font-size: 8pt;
-    color: rgba(255,255,255,.5);
-    letter-spacing: .5px;
-  }
+    .cover-info-box table {
+      width: 100%;
+      border-collapse: collapse;
+    }
 
-  /* ══════════════════════════════════════
+    .cover-info-box td {
+      padding: 5px 8px;
+      font-size: 9pt;
+      vertical-align: top;
+      color: rgba(0, 0, 0, .8);
+    }
+
+    .cover-info-box td:first-child {
+      font-weight: 600;
+      color: #0284c7;
+      white-space: nowrap;
+      padding-right: 14px;
+      width: 1%;
+    }
+
+    .cover-bottom {
+      position: absolute;
+      bottom: var(--margin);
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 8pt;
+      color: rgba(0, 0, 0, .5);
+      letter-spacing: .5px;
+    }
+
+    /* ══════════════════════════════════════
      COMMON INNER-PAGE LAYOUT
   ══════════════════════════════════════ */
-  .page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 8px;
-    margin-bottom: 16px;
-  }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
 
-  .page-header .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+    .page-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-  .page-header .brand-icon {
-    width: 30px; height: 30px;
-    background: var(--accent);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff;
-    font-size: 16px;
-  }
+    .page-header .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
 
-  .page-header .brand-name {
-    font-size: 13pt;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: 1px;
-  }
+    .page-header .brand-name {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
 
-  .page-header .doc-meta {
-    font-size: 7.5pt;
-    color: var(--muted);
-    text-align: right;
-    line-height: 1.5;
-  }
+    .page-header .doc-meta {
+      font-size: 7.5pt;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.5;
+    }
 
-  /* SECTION ── */
-  .section { margin-bottom: 14px; }
+    /* SECTION ── */
+    .section {
+      margin-bottom: 14px;
+    }
 
-  .section-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 7px;
-  }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
 
-  .section-num {
-    background: var(--accent);
-    color: #fff;
-    font-size: 7.5pt;
-    font-weight: 700;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
+    .section-num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 7.5pt;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-  .section-title h2 {
-    font-size: 10.5pt;
-    font-weight: 700;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: .6px;
-  }
+    .section-title h2 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
 
-  .section-body {
-    padding-left: 28px;
-    line-height: 1.55;
-  }
+    .section-body {
+      padding-left: 28px;
+      line-height: 1.55;
+    }
 
-  p { margin-bottom: 5px; }
+    p {
+      margin-bottom: 5px;
+    }
 
-  /* COLUMN LAYOUTS */
-  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .col3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    /* COLUMN LAYOUTS */
+    .col2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
-  /* CARD BOXES */
-  .card {
-    background: var(--accent-light);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 6px 6px 0;
-    padding: 8px 10px;
-  }
+    .col3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
 
-  .card.teal {
-    background: #eaf2f8;
-    border-left-color: var(--teal);
-  }
+    /* SWOT GRID */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
 
-  .card h4 {
-    font-size: 8.5pt;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 3px;
-    text-transform: uppercase;
-    letter-spacing: .4px;
-  }
+    .swot-card {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
 
-  .card.teal h4 { color: var(--teal); }
+    .swot-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+    }
 
-  .card p { font-size: 8.5pt; margin: 0; }
+    .swot-card.s::before {
+      background: #10b981;
+    }
 
-  /* HIGHLIGHT PILL */
-  .pill {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-size: 7.5pt;
-    font-weight: 600;
-    border-radius: 12px;
-    padding: 2px 9px;
-    margin: 1px 2px;
-    letter-spacing: .3px;
-  }
-  .pill.teal { background: var(--teal); }
-  .pill.gray { background: var(--mid); }
-  .pill.green { background: #059669; }
-  .pill.orange { background: #D97706; }
+    /* Strength - Emerald */
+    .swot-card.w::before {
+      background: #ef4444;
+    }
 
-  /* TABLE */
-  table.report {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 8.5pt;
-    margin-bottom: 8px;
-  }
-  table.report th {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 600;
-    padding: 5px 8px;
-    text-align: left;
-    font-size: 8pt;
-    letter-spacing: .3px;
-  }
-  table.report td {
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  table.report tr:nth-child(even) td { background: #F9FAFB; }
+    /* Weakness - Red */
+    .swot-card.o::before {
+      background: #0ea5e9;
+    }
 
-  /* FINANCIAL TABLE */
-  table.fin {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 8.5pt;
-    margin-bottom: 8px;
-  }
-  table.fin th {
-    background: var(--dark);
-    color: #fff;
-    padding: 5px 8px;
-    text-align: right;
-    font-size: 8pt;
-  }
-  table.fin th:first-child { text-align: left; }
-  table.fin td {
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--border);
-    text-align: right;
-  }
-  table.fin td:first-child { text-align: left; font-weight: 500; }
-  table.fin tr:last-child td { font-weight: 700; border-top: 2px solid var(--dark); border-bottom: none; }
-  table.fin tr:nth-child(even) td { background: #F9FAFB; }
-  table.fin .pos { color: #059669; }
-  table.fin .neg { color: #DC2626; }
+    /* Opportunity - Blue */
+    .swot-card.t::before {
+      background: #f59e0b;
+    }
 
-  /* ORG CHART */
-  .org-chart {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin: 8px 0;
-  }
+    /* Threat - Amber */
 
-  .org-row { display: flex; gap: 10px; justify-content: center; }
+    .swot-card h3 {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-  .org-box {
-    background: var(--accent);
-    color: #fff;
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 7.5pt;
-    font-weight: 600;
-    text-align: center;
-    min-width: 80px;
-  }
+    .swot-card.s h3 {
+      color: #10b981;
+    }
 
-  .org-box.sub {
-    background: var(--accent-light);
-    color: var(--accent);
-    border: 1.5px solid var(--accent);
-    font-weight: 500;
-  }
+    .swot-card.w h3 {
+      color: #ef4444;
+    }
 
-  .org-line {
-    width: 1px;
-    height: 10px;
-    background: var(--border);
-    margin: 0 auto;
-  }
+    .swot-card.o h3 {
+      color: #0ea5e9;
+    }
 
-  /* PHASE FLOW */
-  .phase-flow {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-    margin: 6px 0;
-  }
+    .swot-card.t h3 {
+      color: #f59e0b;
+    }
 
-  .phase-box {
-    background: var(--accent-light);
-    border: 1.5px solid var(--accent);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 7.5pt;
-    font-weight: 600;
-    color: var(--accent);
-    text-align: center;
-  }
+    .swot-card p {
+      font-size: 8pt;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
 
-  .phase-arrow {
-    font-size: 12pt;
-    color: var(--accent);
-    font-weight: 700;
-  }
+    /* CARD BOXES */
+    .card {
+      background: var(--mid);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      color: var(--text-main);
+    }
 
-  /* INFO STRIP */
-  .info-strip {
-    background: linear-gradient(90deg, var(--accent) 0%, var(--teal) 100%);
-    color: #fff;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 10px;
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
+    .card.teal {
+      background: rgba(56, 189, 248, 0.1);
+      border-left-color: var(--teal);
+    }
 
-  .info-strip .metric { flex: 1; text-align: center; }
-  .info-strip .metric .val { font-size: 16pt; font-weight: 800; }
-  .info-strip .metric .lbl { font-size: 7pt; opacity: .85; text-transform: uppercase; letter-spacing: .5px; }
+    .card h4 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
 
-  /* MENTOR BOX */
-  .mentor-box {
-    background: #F9FAFB;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-style: italic;
-    font-size: 9pt;
-    line-height: 1.6;
-    color: var(--mid);
-  }
+    .card.teal h4 {
+      color: var(--teal);
+    }
 
-  .mentor-sig {
-    margin-top: 10px;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 8.5pt;
-    color: var(--accent);
-  }
+    .card p {
+      font-size: 8.5pt;
+      margin: 0;
+    }
 
-  /* UL styling */
-  ul.report-list {
-    list-style: none;
-    padding-left: 0;
-    margin: 4px 0;
-  }
-  ul.report-list li {
-    padding-left: 14px;
-    position: relative;
-    margin-bottom: 3px;
-    font-size: 8.5pt;
-    line-height: 1.5;
-  }
-  ul.report-list li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 8pt;
-  }
+    /* HIGHLIGHT PILL */
+    .pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 7.5pt;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 2px 9px;
+      margin: 1px 2px;
+      letter-spacing: .3px;
+    }
 
-  /* PRINT */
-  @media print {
-    body { background: #fff; }
-    .page { margin: 0; box-shadow: none; }
-    .cover { min-height: 297mm; }
-  }
-</style>
+    .pill.teal {
+      background: var(--teal);
+    }
+
+    .pill.gray {
+      background: var(--mid);
+    }
+
+    .pill.green {
+      background: #059669;
+    }
+
+    .pill.orange {
+      background: #D97706;
+    }
+
+    /* TABLE */
+    table.report {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    table.report th {
+      background: var(--mid);
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 6px 10px;
+      text-align: left;
+      font-size: 8pt;
+      letter-spacing: .3px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    table.report td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.report tr:nth-child(even) td {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    /* FINANCIAL TABLE */
+    table.fin {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    table.fin th {
+      background: var(--mid);
+      color: var(--text-main);
+      padding: 6px 10px;
+      text-align: right;
+      font-size: 8pt;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    table.fin th:first-child {
+      text-align: left;
+    }
+
+    table.fin td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    table.fin td:first-child {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    table.fin tr:last-child td {
+      font-weight: 700;
+      border-top: 2px solid var(--accent);
+      border-bottom: none;
+      color: var(--text-main);
+    }
+
+    table.fin tr:nth-child(even) td {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    table.fin .pos {
+      color: #10b981;
+    }
+
+    table.fin .neg {
+      color: #ef4444;
+    }
+
+    /* ORG CHART */
+    .org-chart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .org-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .org-box {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .org-box.sub {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      font-weight: 500;
+    }
+
+    .org-line {
+      width: 1px;
+      height: 10px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    /* PHASE FLOW */
+    .phase-flow {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin: 6px 0;
+    }
+
+    .phase-box {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .phase-arrow {
+      font-size: 12pt;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* INFO STRIP */
+    .info-strip {
+      background: linear-gradient(90deg, var(--mid) 0%, rgba(14, 165, 233, 0.2) 100%);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .info-strip .metric {
+      flex: 1;
+      text-align: center;
+    }
+
+    .info-strip .metric .val {
+      font-size: 16pt;
+      font-weight: 800;
+    }
+
+    .info-strip .metric .lbl {
+      font-size: 7pt;
+      opacity: .85;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    /* MENTOR BOX */
+    .mentor-box {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-style: italic;
+      font-size: 9pt;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .mentor-sig {
+      margin-top: 10px;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 8.5pt;
+      color: var(--accent);
+    }
+
+    /* UL styling */
+    ul.report-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0;
+    }
+
+    ul.report-list li {
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 3px;
+      font-size: 8.5pt;
+      line-height: 1.5;
+    }
+
+    ul.report-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 8pt;
+    }
+
+    /* PRINT */
+    @media print {
+      body {
+        background: var(--page-bg);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+      }
+
+      .cover {
+        min-height: 297mm;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ═══════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════
      STRANA 1 – NASLOVNA
 ══════════════════════════════════════════════════════ -->
-<div class="page cover">
-  <div class="cover-logo-wrap">
-    <span class="cover-logo-icon">❤️</span>
-  </div>
-
-  <h1>SmartSteth</h1>
-  <div class="tagline">DIGITALNI STETOSKOP SA VEŠTAČKOM INTELIGENCIJOM<br>Pristupačna i brza dijagnostika rada srca za svakog</div>
-  <div class="cover-divider"></div>
-  <div class="badge">Učenička Kompanija &nbsp;·&nbsp; Školska godina 2024/25</div>
-
-  <div class="cover-info-box">
-    <table>
-      <tr>
-        <td>Tim:</td>
-        <td><strong>ZLATNI STETOSKOP – PAMETNA DIJAGNOSTIKA</strong></td>
-      </tr>
-      <tr>
-        <td>Članovi:</td>
-        <td>Učenici tima (Menadžment, Hardver, Softver)</td>
-      </tr>
-      <tr>
-        <td>Razred:</td>
-        <td>Odeljenje</td>
-      </tr>
-      <tr>
-        <td>Škola:</td>
-        <td>Tehnička / Gimnazija</td>
-      </tr>
-      <tr>
-        <td>Nastavnik-mentor:</td>
-        <td>Ime i Prezim, zvanje</td>
-      </tr>
-      <tr>
-        <td>Biznis mentor:</td>
-        <td>Ime i Prezime</td>
-      </tr>
-      <tr>
-        <td>Školska godina:</td>
-        <td>2024 / 2025</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="cover-bottom">
-    Junior Achievement Serbia – Program Učenička Kompanija &nbsp;|&nbsp; Regionalno takmičenje 2025
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     STRANA 2 – SEK. 1 (REZIME) + SEK. 2 (KOMPANIJSKI PREGLED)
-══════════════════════════════════════════════════════ -->
-<div class="page">
-  <div class="page-header">
-    <div class="brand">
-      <div class="brand-icon">❤️</div>
-      <span class="brand-name">SMARTSTETH</span>
+  <div class="page cover">
+    <div class="cover-logo-wrap">
+      <img src="logo.png" alt="SmartSteth Logo" style="width: 75%; height: auto; object-fit: contain;">
     </div>
-    <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2024/25</div>
-  </div>
 
-  <!-- ── 1. REZIME ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">1</div>
-      <h2>Rezime</h2>
-    </div>
-    <div class="section-body">
-      <div class="info-strip">
-        <div class="metric"><div class="val">CNN</div><div class="lbl">Klasifikacija</div></div>
-        <div class="metric"><div class="val">3</div><div class="lbl">Dijagnoze</div></div>
-        <div class="metric"><div class="val">< 2s</div><div class="lbl">Brzina obrade</div></div>
-        <div class="metric"><div class="val">10 Hz</div><div class="lbl">Bandpass filter</div></div>
-      </div>
+    <h1>SmartSteth</h1>
+    <div class="tagline">DIGITALNI STETOSKOP SA VEŠTAČKOM INTELIGENCIJOM<br>Pristupačna i brza dijagnostika rada srca za
+      svakog</div>
+    <div class="cover-divider"></div>
+    <div class="badge">Učenička Kompanija &nbsp;·&nbsp; Školska godina 2025/26</div>
 
-      <div class="col2">
-        <div class="card">
-          <h4>🎯 Misija</h4>
-          <p>Kroz modernu tehnologiju i AI inspirisati poverenje u telemedicinu, obezbediti ranu preventivnu dijagnostiku i olakšati rad lekara, uz minimalne troškove.</p>
-        </div>
-        <div class="card teal">
-          <h4>👁 Vizija</h4>
-          <p>Da u svakom domu i lokalnoj ambulanti postoji pristupačan, digitalni asistent za brzu proveru srca, smanjujući procenat zakasnelih kardiovaskularnih oboljenja.</p>
-        </div>
-      </div>
-
-      <p style="margin-top:6px;">
-        <strong>Proizvod:</strong> SmartSteth donosi revoluciju u ranoj dijagnostici kombinujući veštačku inteligenciju i telemedicinu. Naš proizvod je softversko-hardverski pametni stetoskop koji u realnom vremenu snima, analizira ("bandpass" filtriranje) i detektuje srčane mane pomoću <span class="pill">PyTorch CNN modela</span> izvlačeći audio-karakteristike (MFCC i Mel spektrograme).
-      </p>
-    </div>
-  </div>
-
-  <!-- ── 2. KOMPANIJSKI PREGLED ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">2</div>
-      <h2>Kompanijski pregled</h2>
-    </div>
-    <div class="section-body">
-      <p><strong>Svrha kompanije:</strong> Smanjenje smrtnosti usled kardiovaskularnih bolesti kroz ranu prevenciju. Ideja za SmartSteth potekla je iz saznanja da su liste čekanja za kardiologe ogromne i da specijalisti u ruralnim sredinama nisu uvek dostupni.</p>
-
-      <p><strong>Nastanak i razvoj ideje:</strong> Započeli smo rad sa idejom da nateramo računar da preslušava rad srca. Prvi pokušaji sa običnim mikrofonima bili su neuspešni zbog ambijentalnog šuma, ali razvojem sopstvenih "bandpass" filtera i obukom mreža uspeli smo da dobijemo tačnu dijagnozu u realnom vremenu.</p>
-
-      <div class="col2" style="margin-top:6px;">
-        <div>
-          <strong style="font-size:8.5pt;">Trenutni status:</strong><br>
-          <ul class="report-list">
-            <li>Funkcionalan Desktop softver prototip (PyQt6)</li>
-            <li>Integrisan i obučen PyTorch model (.pth)</li>
-            <li>Grafički prikaz signala uživo i BPM monitoring</li>
-            <li>U razmatranju mobilna verzija (Android)</li>
-          </ul>
-        </div>
-        <div>
-          <strong style="font-size:8.5pt;">Problem koji kompanija rešava:</strong><br>
-          <ul class="report-list">
-            <li>Zakasnele dijagnoze srčanih mana</li>
-            <li>Prevelika cena elektronskih stetoskopa</li>
-            <li>Nedostupnost kardiologa na svakom mestu</li>
-            <li>Neophodnost brzog trijažnog rešenja</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     STRANA 3 – SEK. 3 (PROIZVOD) + SEK. 4 (POSLOVANJE)
-══════════════════════════════════════════════════════ -->
-<div class="page">
-  <div class="page-header">
-    <div class="brand">
-      <div class="brand-icon">❤️</div>
-      <span class="brand-name">SMARTSTETH</span>
-    </div>
-    <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2024/25</div>
-  </div>
-
-  <!-- ── 3. PROIZVOD ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">3</div>
-      <h2>Proizvod</h2>
-    </div>
-    <div class="section-body">
-      <p>SmartSteth radi automatski prepoznajući tri dijagnoze: <strong>Normalan rad, Ekstrasistola i Šum na srcu</strong>. Uz dijagnozu dobija se kratak savet i praćenje BPM-a (otkucaja srca u minuti).</p>
-
-      <table class="report">
+    <div class="cover-info-box">
+      <table>
         <tr>
-          <th>Kategorija</th>
-          <th>Naše rešenje (SmartSteth)</th>
-          <th>Klasični uređaji (npr. Littmann)</th>
+          <td>Tim:</td>
+          <td><strong>SMARTSTETH</strong></td>
         </tr>
         <tr>
-          <td><strong>Analiza / Dijagnoza</strong></td>
-          <td>Potpuno automatska (Veštačka Inteligencija)</td>
-          <td>Zahteva dešifrovanje od strane obučenog kardiologa</td>
+          <td>Direktor kompanije:</td>
+          <td>Vladimir Smiljanić</td>
         </tr>
         <tr>
-          <td><strong>Povezivost i Prikaz</strong></td>
-          <td>Interaktivna vizuelizacija uživo (EKG izgled) na PC-u</td>
-          <td>Dostupno samo na najskupljim Bluetooth verzijama uređaja</td>
+          <td>Članovi:</td>
+          <td>Maša Stanković, Sofija Đurić, Janja Kostić, Lea Ćirić</td>
         </tr>
         <tr>
-          <td><strong>Hardverski Šum</strong></td>
-          <td>Filtriranje signala u realnom vremenu primenom bandpass algoritma</td>
-          <td>Limitirano aktivno potiskivanje spoljnog zvuka</td>
+          <td>Škola:</td>
+          <td>Tehnička škola Pirot</td>
+        </tr>
+        <tr>
+          <td>Mentor:</td>
+          <td>Bojan Ćirić</td>
+        </tr>
+        <tr>
+          <td>Školska godina:</td>
+          <td>2025 / 2026</td>
         </tr>
       </table>
+    </div>
 
-      <div class="phase-flow">
-        <div class="phase-box">🎙 Zvučni zapis<br><small>Uzorak signala (mikrofon)</small></div>
-        <div class="phase-arrow">→</div>
-        <div class="phase-box">🎛 Filtriranje<br><small>Bandpass na 20-150 Hz</small></div>
-        <div class="phase-arrow">→</div>
-        <div class="phase-box">🧠 AI obrada<br><small>Ekstrakcija MFCC i CNN predikcija</small></div>
-        <div class="phase-arrow">→</div>
-        <div class="phase-box">🩺 Rezultat<br><small>Dijagnoza + BPM na ekranu</small></div>
-      </div>
-
-      <div class="col2" style="margin-top:6px;">
-        <div class="card">
-          <h4>💰 Finansije & Cena</h4>
-          <p>Potrebni senzori: mikrofon element. Cena proizvodnje: <strong>~1.000 RSD</strong> (uključujući 3D kućište). Cena licence uz uređaj: ~<strong>5.500 RSD</strong> (ili 49 evra).</p>
-        </div>
-        <div class="card teal">
-          <h4>🚀 Prednost na tržištu</h4>
-          <p>Ovo je softversko-hardversko rešenje koje od bilo kog PC-a kreira dijagnostičku opremu sa nultom preprekom za početak korišćenja u lokalnoj praksi.</p>
-        </div>
-      </div>
+    <div class="cover-bottom">
+      Junior Achievement Serbia – Program Učenička Kompanija &nbsp;|&nbsp; Regionalno takmičenje 2026
     </div>
   </div>
 
-  <!-- ── 4. POSLOVANJE ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">4</div>
-      <h2>Poslovanje</h2>
+  <!-- ═══════════════════════════════════════════════════
+     STRANA 2 – SEK. 1 (REZIME) + SEK. 2 (KOMPANIJSKI PREGLED)
+══════════════════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-header">
+      <div class="brand">
+        <img src="logo.png" alt="Logo" style="width: 30px; height: 30px; object-fit: contain; border-radius: 6px;">
+        <span class="brand-name">SMARTSTETH</span>
+      </div>
+      <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2026</div>
     </div>
-    <div class="section-body">
-      <div class="col2">
-        <div>
-          <strong style="font-size:8.5pt;">Plan proizvodnje i distribucije:</strong>
-          <ul class="report-list">
-            <li>Dizajn softvera i izdavanje SaaS modela licenci</li>
-            <li>Dizajn namenskog zvučnog 3D štampanog zvona za prikupljanje zvuka srca</li>
-            <li>Sklapanje elektronskih adaptera i isporuka finalnog paketa korisniku</li>
-          </ul>
+
+    <!-- ── 1. REZIME ── -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>Rezime</h2>
+      </div>
+      <div class="section-body">
+        <div class="info-strip">
+          <div class="metric">
+            <div class="val">CNN</div>
+            <div class="lbl">Klasifikacija</div>
+          </div>
+          <div class="metric">
+            <div class="val">3</div>
+            <div class="lbl">Dijagnoze</div>
+          </div>
+          <div class="metric">
+            <div class="val">
+              < 2s</div>
+                <div class="lbl">Brzina obrade</div>
+            </div>
+            <div class="metric">
+              <div class="val">10 Hz</div>
+              <div class="lbl">Bandpass filter</div>
+            </div>
+          </div>
+
+          <div class="col2">
+            <div class="card">
+              <h4>🎯 Misija</h4>
+              <p>Kroz modernu tehnologiju i AI inspirisati poverenje u telemedicinu, obezbediti ranu preventivnu
+                dijagnostiku i olakšati rad lekara, uz minimalne troškove.</p>
+            </div>
+            <div class="card teal">
+              <h4>👁 Vizija</h4>
+              <p>Da u svakom domu i lokalnoj ambulanti postoji pristupačan, digitalni asistent za brzu proveru srca,
+                smanjujući procenat zakasnelih kardiovaskularnih oboljenja.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:6px;">
+            <strong>Proizvod:</strong> SmartSteth donosi revoluciju u ranoj dijagnostici kombinujući veštačku
+            inteligenciju i telemedicinu. Naš proizvod je softversko-hardverski pametni stetoskop koji u realnom vremenu
+            snima, analizira ("bandpass" filtriranje) i detektuje srčane mane pomoću <span class="pill">PyTorch CNN
+              modela</span> izvlačeći audio-karakteristike (MFCC i Mel spektrograme).
+          </p>
         </div>
-        <div>
-          <strong style="font-size:8.5pt;">Troškovi i ulaganja:</strong>
-          <table class="fin" style="font-size:7.5pt;">
-            <tr><th>Stavka</th><th>RSD</th></tr>
-            <tr><td>Kapsula mikrofona & adapter</td><td>600</td></tr>
-            <tr><td>3D Štampano rezonantno telo (Zvono)</td><td>250</td></tr>
-            <tr><td>Server (za API licenciju) i AI trening u cloudu (po korisniku)</td><td>150</td></tr>
-            <tr><td class="pos"><strong>UKUPNO (1 kom.)</strong></td><td class="pos"><strong>1.000</strong></td></tr>
+      </div>
+
+      <!-- ── 2. KOMPANIJSKI PREGLED ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">2</div>
+          <h2>Kompanijski pregled</h2>
+        </div>
+        <div class="section-body">
+          <p><strong>Svrha kompanije:</strong> Smanjenje smrtnosti usled kardiovaskularnih bolesti kroz ranu prevenciju.
+            Ideja za SmartSteth potekla je iz saznanja da su liste čekanja za kardiologe ogromne i da specijalisti u
+            ruralnim sredinama nisu uvek dostupni.</p>
+
+          <p><strong>Nastanak i razvoj ideje:</strong> Započeli smo rad sa idejom da nateramo računar da preslušava rad
+            srca. Prvi pokušaji sa običnim mikrofonima bili su neuspešni zbog ambijentalnog šuma, ali razvojem
+            sopstvenih "bandpass" filtera i obukom mreža uspeli smo da dobijemo tačnu dijagnozu u realnom vremenu.</p>
+
+          <div class="col2" style="margin-top:6px;">
+            <div>
+              <strong style="font-size:8.5pt;">Trenutni status:</strong><br>
+              <ul class="report-list">
+                <li>Funkcionalan Desktop softver prototip (PyQt6)</li>
+                <li>Integrisan i obučen PyTorch model (.pth)</li>
+                <li>Grafički prikaz signala uživo i BPM monitoring</li>
+                <li>U razmatranju mobilna verzija (Android)</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="font-size:8.5pt;">Problem koji kompanija rešava:</strong><br>
+              <ul class="report-list">
+                <li>Zakasnele dijagnoze srčanih mana</li>
+                <li>Prevelika cena elektronskih stetoskopa</li>
+                <li>Nedostupnost kardiologa na svakom mestu</li>
+                <li>Neophodnost brzog trijažnog rešenja</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+     STRANA 3 – SEK. 3 (PROIZVOD) + SEK. 4 (POSLOVANJE)
+══════════════════════════════════════════════════════ -->
+    <div class="page">
+      <div class="page-header">
+        <div class="brand">
+          <div class="brand-icon">❤️</div>
+          <span class="brand-name">SMARTSTETH</span>
+        </div>
+        <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2026</div>
+      </div>
+
+      <!-- ── 3. PROIZVOD ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">3</div>
+          <h2>Proizvod</h2>
+        </div>
+        <div class="section-body">
+          <p>SmartSteth radi automatski prepoznajući tri dijagnoze: <strong>Normalan rad, Ekstrasistola i Šum na
+              srcu</strong>. Uz dijagnozu dobija se kratak savet i praćenje BPM-a (otkucaja srca u minuti).</p>
+
+          <table class="report">
+            <tr>
+              <th>Kategorija</th>
+              <th>Naše rešenje (SmartSteth)</th>
+              <th>Klasični uređaji (npr. Littmann)</th>
+            </tr>
+            <tr>
+              <td><strong>Analiza / Dijagnoza</strong></td>
+              <td>Potpuno automatska (Veštačka Inteligencija)</td>
+              <td>Zahteva dešifrovanje od strane obučenog kardiologa</td>
+            </tr>
+            <tr>
+              <td><strong>Povezivost i Prikaz</strong></td>
+              <td>Interaktivna vizuelizacija uživo (EKG izgled) na PC-u</td>
+              <td>Dostupno samo na najskupljim Bluetooth verzijama uređaja</td>
+            </tr>
+            <tr>
+              <td><strong>Hardverski Šum</strong></td>
+              <td>Filtriranje signala u realnom vremenu primenom bandpass algoritma</td>
+              <td>Limitirano aktivno potiskivanje spoljnog zvuka</td>
+            </tr>
           </table>
-          <p style="font-size:7.5pt; margin-top:2px;">Planirana prodajna cena: 5.500 RSD. Marža: <strong>4.500 RSD/kom</strong></p>
+
+          <div class="phase-flow">
+            <div class="phase-box">🎙 Zvučni zapis<br><small>Uzorak signala (mikrofon)</small></div>
+            <div class="phase-arrow">→</div>
+            <div class="phase-box">🎛 Filtriranje<br><small>Bandpass na 20-150 Hz</small></div>
+            <div class="phase-arrow">→</div>
+            <div class="phase-box">🧠 AI obrada<br><small>Ekstrakcija MFCC i CNN predikcija</small></div>
+            <div class="phase-arrow">→</div>
+            <div class="phase-box">🩺 Rezultat<br><small>Dijagnoza + BPM na ekranu</small></div>
+          </div>
+
+          <div class="col2" style="margin-top:6px;">
+            <div class="card">
+              <h4>💰 Finansije & Cena</h4>
+              <p>Potrebni senzori: mikrofon element. Cena proizvodnje: <strong>~1.000 RSD</strong> (uključujući 3D
+                kućište). Cena licence uz uređaj: ~<strong>5.500 RSD</strong> (ili 49 evra).</p>
+            </div>
+            <div class="card teal">
+              <h4>🚀 Prednost na tržištu</h4>
+              <p>Ovo je softversko-hardversko rešenje koje od bilo kog PC-a kreira dijagnostičku opremu sa nultom
+                preprekom za početak korišćenja u lokalnoj praksi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 4. POSLOVANJE ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">4</div>
+          <h2>Poslovanje</h2>
+        </div>
+        <div class="section-body">
+          <div class="col2">
+            <div>
+              <strong style="font-size:8.5pt;">Plan proizvodnje i distribucije:</strong>
+              <ul class="report-list">
+                <li>Dizajn softvera i izdavanje SaaS modela licenci</li>
+                <li>Dizajn namenskog zvučnog 3D štampanog zvona za prikupljanje zvuka srca</li>
+                <li>Sklapanje elektronskih adaptera i isporuka finalnog paketa korisniku</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="font-size:8.5pt;">Troškovi i ulaganja:</strong>
+              <table class="fin" style="font-size:7.5pt;">
+                <tr>
+                  <th>Stavka</th>
+                  <th>RSD</th>
+                </tr>
+                <tr>
+                  <td>Kapsula mikrofona & adapter</td>
+                  <td>600</td>
+                </tr>
+                <tr>
+                  <td>3D Štampano rezonantno telo (Zvono)</td>
+                  <td>250</td>
+                </tr>
+                <tr>
+                  <td>Server (za API licenciju) i AI trening u cloudu (po korisniku)</td>
+                  <td>150</td>
+                </tr>
+                <tr>
+                  <td class="pos"><strong>UKUPNO (1 kom.)</strong></td>
+                  <td class="pos"><strong>1.000</strong></td>
+                </tr>
+              </table>
+              <p style="font-size:7.5pt; margin-top:2px;">Planirana prodajna cena: 5.500 RSD. Marža: <strong>4.500
+                  RSD/kom</strong></p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- ═══════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════
      STRANA 4 – SEK. 5 (TRŽIŠTE) + SEK. 6 (PRODAJA) + SEK. 7 (MENADŽMENT)
 ══════════════════════════════════════════════════════ -->
-<div class="page">
-  <div class="page-header">
-    <div class="brand">
-      <div class="brand-icon">❤️</div>
-      <span class="brand-name">SMARTSTETH</span>
-    </div>
-    <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2024/25</div>
-  </div>
-
-  <!-- ── 5. TRŽIŠTE I MARKETING ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">5</div>
-      <h2>Tržište i marketing strategija</h2>
-    </div>
-    <div class="section-body">
-      <div class="col2">
-        <div>
-          <strong style="font-size:8.5pt;">Analiza tržišta:</strong>
-          <ul class="report-list">
-            <li><strong>B2C:</strong> Pojedinci i porodice zabrinuti za zdravlje koji žele opremu kod kuće za lični mir (peace of mind) i prevenciju.</li>
-            <li><strong>B2B:</strong> Lekari opšte prakse, male klinike i studenti medicine, kao napredni i pristupačni alat za brzu medicinsku trijažu pacijenata.</li>
-          </ul>
+    <div class="page">
+      <div class="page-header">
+        <div class="brand">
+          <div class="brand-icon">❤️</div>
+          <span class="brand-name">SMARTSTETH</span>
         </div>
-        <div>
-          <strong style="font-size:8.5pt;">Način usluživanja klijenata:</strong>
-          <table class="fin" style="font-size:7.5pt;">
-             <tr><th>Korisnički Sloj</th><th>Poslovni Model</th></tr>
-             <tr><td>Fizička lica</td><td>Odnokratna kupovina hardverskog senzora i osnovne App</td></tr>
-             <tr><td>Bolnice / Klinike</td><td>Mesečna SaaS licenca za neograničen broj analiziranih pacijenata</td></tr>
-          </table>
+        <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2026</div>
+      </div>
+
+      <!-- ── 5. TRŽIŠTE I MARKETING ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">5</div>
+          <h2>Tržište i marketing strategija</h2>
+        </div>
+        <div class="section-body">
+          <div class="col2">
+            <div>
+              <strong style="font-size:8.5pt;">Analiza tržišta:</strong>
+              <ul class="report-list">
+                <li><strong>B2C:</strong> Pojedinci i porodice zabrinuti za zdravlje koji žele opremu kod kuće za lični
+                  mir (peace of mind) i prevenciju.</li>
+                <li><strong>B2B:</strong> Lekari opšte prakse, male klinike i studenti medicine, kao napredni i
+                  pristupačni alat za brzu medicinsku trijažu pacijenata.</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="font-size:8.5pt;">Način usluživanja klijenata:</strong>
+              <table class="fin" style="font-size:7.5pt;">
+                <tr>
+                  <th>Korisnički Sloj</th>
+                  <th>Poslovni Model</th>
+                </tr>
+                <tr>
+                  <td>Fizička lica</td>
+                  <td>Odnokratna kupovina hardverskog senzora i osnovne App</td>
+                </tr>
+                <tr>
+                  <td>Bolnice / Klinike</td>
+                  <td>Mesečna SaaS licenca za neograničen broj analiziranih pacijenata</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div style="margin-top:5px;">
+            <strong style="font-size:8.5pt;">Marketing kanali:</strong>
+            <span class="pill">Google Ads</span>
+            <span class="pill teal">Medicinski Portali</span>
+            <span class="pill gray">Sajmovi zdravlja</span>
+            <span class="pill green">Demo snimci ("TikTok")</span>
+          </div>
         </div>
       </div>
 
-      <div style="margin-top:5px;">
-        <strong style="font-size:8.5pt;">Marketing kanali:</strong>
-        <span class="pill">Google Ads</span>
-        <span class="pill teal">Medicinski Portali</span>
-        <span class="pill gray">Sajmovi zdravlja</span>
-        <span class="pill green">Demo snimci ("TikTok")</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 6. UNAPREĐENJE PRODAJE ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">6</div>
-      <h2>Unapređenje prodaje</h2>
-    </div>
-    <div class="section-body">
-      <div class="col2">
-        <div>
-          <strong style="font-size:8.5pt;">Prodajna strategija i ciljevi:</strong>
-          <ul class="report-list">
-            <li>"Freemium" model preuzimanja – korisnik može probati monitoring BPM-a vizuelno besplatno, ali plaća AI klasifikator.</li>
-            <li>Promotivne ponude tokom svetskog dana srca za popularizaciju.</li>
-            <li>Školski zdravstveni sajmovi za uživo demonstracije snage AI-ja.</li>
-          </ul>
+      <!-- ── 6. UNAPREĐENJE PRODAJE ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">6</div>
+          <h2>Unapređenje prodaje</h2>
         </div>
-        <div>
-          <strong style="font-size:8.5pt;">Tranzitna faza prodaje:</strong>
-          <table class="fin" style="font-size:7.5pt; margin-top:3px;">
-            <tr><th>Faza realizacije</th><th>Cilj licenci</th></tr>
-            <tr><td>U ranoj fazi beta testiranja</td><td>Besplatno probno korišćenje studenata</td></tr>
-            <tr><td>Nakon regionalnog takmičenja</td><td>Start prodaje B2C klijentima</td></tr>
-            <tr><td><strong>Dugoročni cilj (Prva Godina)</strong></td><td><strong>1000 prodaja licenci/senzor paketa</strong></td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 7. MENADŽMENT ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">7</div>
-      <h2>Menadžment / Upravljanje</h2>
-    </div>
-    <div class="section-body">
-      <div class="org-chart">
-        <div class="org-row"><div class="org-box">CEO<br>Vođa Tima</div></div>
-        <div class="org-line"></div>
-        <div class="org-row">
-          <div class="org-box sub">Sektor AI modela & Pytorch<br><small>Data Scientist</small></div>
-          <div class="org-box sub">Softverski inženjering<br><small>GUI i obrada zvuka</small></div>
-          <div class="org-box sub">Marketing & Prodaja<br><small>Menadžer</small></div>
-          <div class="org-box sub">Finansije<br><small>Menadžer</small></div>
+        <div class="section-body">
+          <div class="col2">
+            <div>
+              <strong style="font-size:8.5pt;">Prodajna strategija i ciljevi:</strong>
+              <ul class="report-list">
+                <li>"Freemium" model preuzimanja – korisnik može probati monitoring BPM-a vizuelno besplatno, ali plaća
+                  AI klasifikator.</li>
+                <li>Promotivne ponude tokom svetskog dana srca za popularizaciju.</li>
+                <li>Školski zdravstveni sajmovi za uživo demonstracije snage AI-ja.</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="font-size:8.5pt;">Tranzitna faza prodaje:</strong>
+              <table class="fin" style="font-size:7.5pt; margin-top:3px;">
+                <tr>
+                  <th>Faza realizacije</th>
+                  <th>Cilj licenci</th>
+                </tr>
+                <tr>
+                  <td>U ranoj fazi beta testiranja</td>
+                  <td>Besplatno probno korišćenje studenata</td>
+                </tr>
+                <tr>
+                  <td>Nakon regionalnog takmičenja</td>
+                  <td>Start prodaje B2C klijentima</td>
+                </tr>
+                <tr>
+                  <td><strong>Dugoročni cilj (Prva Godina)</strong></td>
+                  <td><strong>1000 prodaja licenci/senzor paketa</strong></td>
+                </tr>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- ═══════════════════════════════════════════════════
+      <!-- ── 7. MENADŽMENT ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">7</div>
+          <h2>Menadžment / Upravljanje</h2>
+        </div>
+        <div class="section-body">
+          <div class="org-chart">
+            <div class="org-row">
+              <div class="org-box">CEO<br>Vođa Tima</div>
+            </div>
+            <div class="org-line"></div>
+            <div class="org-row">
+              <div class="org-box sub">Sektor AI modela & Pytorch<br><small>Data Scientist</small></div>
+              <div class="org-box sub">Softverski inženjering<br><small>GUI i obrada zvuka</small></div>
+              <div class="org-box sub">Marketing & Prodaja<br><small>Menadžer</small></div>
+              <div class="org-box sub">Finansije<br><small>Menadžer</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
      STRANA 5 – SEK. 8 (UTISAK) + SEK. 9 (BUDUĆNOST)
 ══════════════════════════════════════════════════════ -->
-<div class="page">
-  <div class="page-header">
-    <div class="brand">
-      <div class="brand-icon">❤️</div>
-      <span class="brand-name">SMARTSTETH</span>
-    </div>
-    <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2024/25</div>
-  </div>
-
-  <!-- ── 8. CELOKUPAN UTISAK I PROFITABILNOST ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">8</div>
-      <h2>Celokupan utisak i profitabilnost</h2>
-    </div>
-    <div class="section-body">
-      <div class="col2">
-        <div>
-          <p>Kao startap baziran prevashodno na softveru, marginalni trošak dodavanja novog korisnika i kreiranja njegovog izveštaja teži ka nuli. Naša zarada primarno dolazi od prodaje hardvera, što obezbeđuje solidne okvire za brz dolazak na ivicu ekonomske opravdanosti (break-even point).</p>
+    <div class="page">
+      <div class="page-header">
+        <div class="brand">
+          <div class="brand-icon">❤️</div>
+          <span class="brand-name">SMARTSTETH</span>
         </div>
-        <div>
-          <strong style="font-size:8.5pt;">Struktura profitabilnosti:</strong>
-          <table class="fin" style="font-size:7.5pt; margin-top:3px;">
-            <tr><th>Opis ulaganja</th><th>Udeo isplativosti</th></tr>
-            <tr><td>Cloud Servisi</td><td class="neg">Obezbeđenje resursa</td></tr>
-            <tr><td>Marketing oglašavanje</td><td class="neg">Ključni fokus rasta</td></tr>
-            <tr><td>Zarada po kompletu</td><td class="pos">4.500 RSD</td></tr>
-          </table>
+        <div class="doc-meta">Kompanijski izveštaj &nbsp;·&nbsp; Regionalno takmičenje 2026</div>
+      </div>
+
+      <!-- ── 8. CELOKUPAN UTISAK I PROFITABILNOST ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">8</div>
+          <h2>Celokupan utisak i profitabilnost</h2>
+        </div>
+        <div class="section-body">
+          <div class="col2">
+            <div>
+              <p>Kao startap baziran prevashodno na softveru, marginalni trošak dodavanja novog korisnika i kreiranja
+                njegovog izveštaja teži ka nuli. Naša zarada primarno dolazi od prodaje hardvera, što obezbeđuje solidne
+                okvire za brz dolazak na ivicu ekonomske opravdanosti (break-even point).</p>
+            </div>
+            <div>
+              <strong style="font-size:8.5pt;">Struktura profitabilnosti:</strong>
+              <table class="fin" style="font-size:7.5pt; margin-top:3px;">
+                <tr>
+                  <th>Opis ulaganja</th>
+                  <th>Udeo isplativosti</th>
+                </tr>
+                <tr>
+                  <td>Cloud Servisi</td>
+                  <td class="neg">Obezbeđenje resursa</td>
+                </tr>
+                <tr>
+                  <td>Marketing oglašavanje</td>
+                  <td class="neg">Ključni fokus rasta</td>
+                </tr>
+                <tr>
+                  <td>Zarada po kompletu</td>
+                  <td class="pos">4.500 RSD</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 9. BUDUĆNOST KOMPANIJE ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">9</div>
+          <h2>Budućnost kompanije</h2>
+        </div>
+        <div class="section-body">
+          <div class="col2">
+            <div>
+              <strong style="font-size:8.5pt;">Investicioni potencijal:</strong>
+              <ul class="report-list">
+                <li>Sprovođenje validnih kliničkih testiranja softvera kroz fondove za inovacione delatnosti sa ciljem
+                  zvanične CE / FDA akreditacije i izdavanja 'Medical Device' rešenja.</li>
+                <li>Aplikovanje na "Kickstarter" platformi.</li>
+              </ul>
+            </div>
+            <div>
+              <strong style="font-size:8.5pt;">Plan daljeg razvoja:</strong>
+              <ul class="report-list">
+                <li>📱 Migracija algoritama na Android / iOS aplikacije.</li>
+                <li>🧠 Nadogradnja modela detekcijom plućnih oboljenja praćenjem zvučnog tona disanja pacijenata.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 10. SWOT ANALIZA ── -->
+      <div class="section">
+        <div class="section-title">
+          <div class="section-num">10</div>
+          <h2>SWOT Analiza</h2>
+        </div>
+        <div class="section-body">
+          <div class="swot-grid">
+            <div class="swot-card s">
+              <h3><span>S</span> Snage (Strengths)</h3>
+              <p>Inovativna upotreba AI, niska cena proizvodnje hardverskog dodatka, prenosivost uređaja (telefoni i
+                laptopovi) i napredna vizuelizacija u realnom vremenu.</p>
+            </div>
+            <div class="swot-card w">
+              <h3><span>W</span> Slabosti (Weaknesses)</h3>
+              <p>Zavisnost od kvaliteta mikrofonskih priključaka na uređajima korisnika, nedostatak zvaničnih
+                medicinskih FDA/CE sertifikata u trenutnoj ranoj startap fazi.</p>
+            </div>
+            <div class="swot-card o">
+              <h3><span>O</span> Šanse (Opportunities)</h3>
+              <p>Rastuće globalno tržište telemedicine, mogućnost B2B saradnje sa privatnim klinikama, lak potencijal za
+                nadogradnju AI modela na detekciju plućnih oboljenja.</p>
+            </div>
+            <div class="swot-card t">
+              <h3><span>T</span> Pretnje (Threats)</h3>
+              <p>Oštra konkurencija velikih medicinskih korporacija (npr. Littmann), stroga zakonska regulativa za
+                klasifikaciju softvera kao medicinskog uređaja, skepticizam javnosti prema AI.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZAKLJUČAK -->
+      <div class="section" style="margin-top:20px;">
+        <div class="section-title">
+          <div class="section-num" style="background: var(--teal);">✓</div>
+          <h2 style="color: var(--teal);">Zaključak</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            SmartSteth demonstrira moć i potencijal koju softver donosi u savremeno medicinsko okruženje. Osluškivanjem
+            promenljivog obrasca srca i dubokom AI neuronskom ekstrakcijom osobina tog signala na jeftinom hardveru,
+            otvorili smo siguran i revolucionaran put brzoj detekciji mana kod stanovništva u kućnim uslovima ili bez
+            prisustva kardiologa. Softverski temelj i prototip su kompletno u funkciji, pouzdanost mreže na pripojenim
+            datasetima je izvanredna čime projekat potvrđuje svoj preduzetnički identitet i ogroman pozitivni potencijal
+            na medicinu i društvo.
+          </p>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- ── 9. BUDUĆNOST KOMPANIJE ── -->
-  <div class="section">
-    <div class="section-title">
-      <div class="section-num">9</div>
-      <h2>Budućnost kompanije</h2>
-    </div>
-    <div class="section-body">
-      <div class="col2">
-        <div>
-          <strong style="font-size:8.5pt;">Investicioni potencijal:</strong>
-          <ul class="report-list">
-            <li>Sprovođenje validnih kliničkih testiranja softvera kroz fondove za inovacione delatnosti sa ciljem zvanične CE / FDA akreditacije i izdavanja 'Medical Device' rešenja.</li>
-            <li>Aplikovanje na "Kickstarter" platformi.</li>
-          </ul>
-        </div>
-        <div>
-          <strong style="font-size:8.5pt;">Plan daljeg razvoja:</strong>
-          <ul class="report-list">
-            <li>📱 Migracija algoritama na Android / iOS aplikacije.</li>
-            <li>🧠 Nadogradnja modela detekcijom plućnih oboljenja praćenjem zvučnog tona disanja pacijenata.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ZAKLJUČAK -->
-  <div class="section" style="margin-top:20px;">
-    <div class="section-title">
-      <div class="section-num" style="background: var(--teal);">✓</div>
-      <h2 style="color: var(--teal);">Zaključak</h2>
-    </div>
-    <div class="section-body">
-      <p>
-        SmartSteth demonstrira moć i potencijal koju softver donosi u savremeno medicinsko okruženje. Osluškivanjem promenljivog obrasca srca i dubokom AI neuronskom ekstrakcijom osobina tog signala na jeftinom hardveru, otvorili smo siguran i revolucionaran put brzoj detekciji mana kod stanovništva u kućnim uslovima ili bez prisustva kardiologa. Softverski temelj i prototip su kompletno u funkciji, pouzdanost mreže na pripojenim datasetima je izvanredna čime projekat potvrđuje svoj preduzetnički identitet i ogroman pozitivni potencijal na medicinu i društvo.
-      </p>
-    </div>
-  </div>
-</div>
 
 </body>
+
 </html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="sr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSteth - Igra Otkucaja Srca</title>
+    <meta name="description"
+        content="Dečija edukativna igra: nauči da prepoznaš različite zvukove rada srca.">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specifični stilovi za igricu */
+        .game-section {
+            padding: 120px 20px 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.05), transparent 70%);
+            font-family: 'Nunito', 'Inter', sans-serif;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .game-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: transparent;
+            background: linear-gradient(135deg, #fce7f3, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-15px);}
+            60% {transform: translateY(-7px);}
+        }
+
+        .game-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .game-container {
+            background: var(--bg-card);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 32px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.02);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="light"] .game-container {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+        }
+
+        .score-board {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: rgba(255, 215, 0, 0.2);
+            color: #fbbf24;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #fbbf24;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            font-size: 4rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 3rem;
+            outline: none;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.6);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .play-btn.playing {
+            animation: pulse 1s infinite;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 30px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            transform: translateY(20px);
+        }
+
+        .options-grid.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .option-card {
+            background: rgba(255,255,255,0.05);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        [data-theme="light"] .option-card {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+
+        .option-icon {
+            font-size: 3rem;
+        }
+
+        .option-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        [data-theme="light"] .option-card:hover {
+            background: #f1f5f9;
+        }
+
+        .option-card.normal:hover { border-color: #10b981; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2); }
+        .option-card.murmur:hover { border-color: #3b82f6; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); }
+        .option-card.extra:hover { border-color: #f59e0b; box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2); }
+
+        .feedback-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            font-size: 4rem;
+            font-weight: 900;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .feedback-message.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .feedback-success { color: #10b981; }
+        .feedback-error { color: #ef4444; }
+
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .game-title {
+                font-size: 2rem;
+            }
+            .score-board {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+                display: inline-flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== Navigation ===== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="logo.png" alt="SmartSteth Logo" class="nav-logo-img">
+                <span>Smart<span class="accent" style="color: #38bdf8;">Steth</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#features">Prednosti</a></li>
+                <li><a href="index.html#technology">Tehnologija</a></li>
+                <li><a href="index.html#algorithms">AI Modeli</a></li>
+                <li><a href="igrica.html" class="nav-cta" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 600;">🎮 Igra</a></li>
+                <li><a href="smartsteth-izvestaj.html">📄 Izveštaj</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Promeni temu">
+                <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="Meni">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== Game Section ===== -->
+    <section class="game-section">
+        <div class="game-header">
+            <h1 class="game-title">Igra Otkucaja Srca! 🫀</h1>
+            <p class="game-subtitle">Klikni na dugme, poslušaj zvuk pažljivo, i pogodi kako kuca srce!</p>
+        </div>
+
+        <div class="game-container">
+            <div class="score-board">
+                ⭐ <span id="scoreValue">0</span>
+            </div>
+
+            <button id="playBtn" class="play-btn" title="Pusti Zvuk!">
+                ▶️
+            </button>
+
+            <div id="optionsGrid" class="options-grid">
+                <div class="option-card normal" data-type="normal">
+                    <div class="option-icon">❤️</div>
+                    <div class="option-title">Normalno</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Tup-tup... Tup-tup...</p>
+                </div>
+                <div class="option-card murmur" data-type="murmur">
+                    <div class="option-icon">🌬️</div>
+                    <div class="option-title">Šum na srcu</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Tup-ššš... Tup-ššš...</p>
+                </div>
+                <div class="option-card extra" data-type="extra">
+                    <div class="option-icon">⚡</div>
+                    <div class="option-title">Ekstrasistola</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Tup-tup... Tup-tup-tup...</p>
+                </div>
+            </div>
+
+            <div id="feedbackMsg" class="feedback-message"></div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer id="contact">
+        <div class="footer-glow"
+            style="background: radial-gradient(ellipse, rgba(56, 189, 248, 0.08), transparent 70%);"></div>
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="SmartSteth" class="footer-logo-img">
+                        <span>Smart<span class="accent" style="color: #38bdf8;">Steth</span></span>
+                    </div>
+                    <p>Pametni digitalni stetoskop baziran na Veštačkoj Inteligenciji.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartSteth</p>
+                <p class="footer-built">Izgrađen sa 🩻 za zdravlja i decu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Logika za generisanje zvuka srca
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let currentScore = 0;
+        let pogađanjeZavršeno = true;
+        let trenutniZvuk = null;
+        
+        const playBtn = document.getElementById('playBtn');
+        const optionsGrid = document.getElementById('optionsGrid');
+        const optionCards = document.querySelectorAll('.option-card');
+        const scoreValue = document.getElementById('scoreValue');
+        const feedbackMsg = document.getElementById('feedbackMsg');
+        const types = ['normal', 'murmur', 'extra'];
+
+        // Funkcija za sintezu jednog "Tup" (lub) zvuka
+        function createHeartbeat(time, freq, dur, vol, filterFreq) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, time);
+            osc.frequency.exponentialRampToValueAtTime(freq / 2, time + dur);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(filterFreq, time);
+
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(vol, time + dur * 0.1);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(time);
+            osc.stop(time + dur);
+        }
+
+        // Funkcija za sintezu šuma
+        function createMurmur(time, dur, vol) {
+            const bufferSize = audioCtx.sampleRate * dur;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            const noiseSource = audioCtx.createBufferSource();
+            noiseSource.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(400, time);
+            filter.Q.value = 1;
+
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(vol * 0.5, time + dur * 0.4);
+            gainNode.gain.linearRampToValueAtTime(0, time + dur);
+
+            noiseSource.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            noiseSource.start(time);
+        }
+
+        // Glavna funkcija za sviranje paterna
+        function playHeartPattern(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            
+            pogađanjeZavršeno = false;
+            playBtn.classList.add('playing');
+            optionsGrid.classList.remove('visible');
+            
+            const BPM = 70; // ritam
+            const beatDur = 60 / BPM;
+            const startTime = audioCtx.currentTime + 0.1;
+
+            // Broj ciklusa (otkucaja) u paternu za igru
+            const cycles = 4;
+            let totalPatternDurtion = cycles * beatDur;
+
+            for (let i = 0; i < cycles; i++) {
+                const cycleTime = startTime + i * beatDur;
+                
+                if (type === 'normal') {
+                    // Lub - dub
+                    createHeartbeat(cycleTime, 60, 0.15, 0.8, 150);
+                    createHeartbeat(cycleTime + 0.3, 80, 0.12, 0.5, 200);
+                } else if (type === 'murmur') {
+                    // Lub - šum - dub
+                    createHeartbeat(cycleTime, 60, 0.15, 0.8, 150);
+                    createMurmur(cycleTime + 0.1, 0.25, 0.3);
+                    createHeartbeat(cycleTime + 0.32, 80, 0.12, 0.5, 200);
+                } else if (type === 'extra') {
+                    // Normalni Lub-dub, ali u sredini ciklusa ubrzan mini ektopicni
+                    createHeartbeat(cycleTime, 60, 0.15, 0.8, 150);
+                    createHeartbeat(cycleTime + 0.3, 80, 0.12, 0.5, 200);
+                    
+                    // Na 2. i 4. ciklusu dodajemo ekstrasistolu ranije
+                    if (i === 1 || i === 3) {
+                        createHeartbeat(cycleTime + 0.5, 70, 0.1, 0.6, 180);
+                        createHeartbeat(cycleTime + 0.7, 90, 0.1, 0.4, 250);
+                    }
+                }
+            }
+
+            // Kada se završi celo sviranje
+            setTimeout(() => {
+                playBtn.classList.remove('playing');
+                optionsGrid.classList.add('visible');
+            }, totalPatternDurtion * 1000 + 200);
+        }
+
+        function showFeedback(isCorrect) {
+            if (isCorrect) {
+                feedbackMsg.textContent = "Bravo! 🎉";
+                feedbackMsg.className = "feedback-message feedback-success show";
+                currentScore++;
+                scoreValue.textContent = currentScore;
+            } else {
+                feedbackMsg.textContent = "Pokušaj ponovo! 🤔";
+                feedbackMsg.className = "feedback-message feedback-error show";
+                if(currentScore > 0) currentScore--;
+                scoreValue.textContent = currentScore;
+            }
+            
+            setTimeout(() => {
+                feedbackMsg.classList.remove('show');
+            }, 2000);
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (playBtn.classList.contains('playing')) return; // Ne dozvoljavaj klik ako već svira
+            
+            // Random izbor
+            trenutniZvuk = types[Math.floor(Math.random() * types.length)];
+            playHeartPattern(trenutniZvuk);
+            
+            // Rešava eventualne greške prilikom brisanja klase na karticama
+            optionCards.forEach(card => card.style.transform = '');
+        });
+
+        optionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                if (pogađanjeZavršeno) return;
+                
+                const guessType = card.getAttribute('data-type');
+                if (guessType === trenutniZvuk) {
+                    showFeedback(true);
+                    pogađanjeZavršeno = true;
+                    optionsGrid.classList.remove('visible'); // sakrij da mora ponovo da pusti zvuk
+                    
+                    // Zvezdice animacija
+                    card.style.transform = 'scale(1.1)';
+                    setTimeout(() => card.style.transform = '', 300);
+                } else {
+                    showFeedback(false);
+                    // Protresi karticu (wrong animation)
+                    card.animate([
+                        { transform: 'translateX(0px)' },
+                        { transform: 'translateX(-10px)' },
+                        { transform: 'translateX(10px)' },
+                        { transform: 'translateX(-10px)' },
+                        { transform: 'translateX(10px)' },
+                        { transform: 'translateX(0px)' }
+                    ], { duration: 400 });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -7,373 +7,667 @@
     <title>SmartSteth - Veštačka Inteligencija u Službi Tvog Srca</title>
     <meta name="description"
         content="Pametni digitalni stetoskop koji koristi veštačku inteligenciju za ranu dijagnostiku srčanih oboljenja.">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <style>
-        :root {
-            --bg-dark: #0f172a;
-            --bg-card: rgba(30, 41, 59, 0.7);
-            --primary: #38bdf8;
-            --primary-glow: rgba(56, 189, 248, 0.5);
-            --secondary: #ec4899;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+        /* Manje korekcije specifične za SmartSteth umesto LifeLink elemenata koji nedostaju */
+        .hero-showcase {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
+        /* Hero Carousel Styles */
+        .hero-carousel {
+            position: relative;
+            width: 340px;
+            height: 440px;
+            z-index: 10;
         }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Animated Background Blobs */
-        .blob {
+        .carousel-slide {
             position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateX(60px) scale(0.9) rotateY(10deg);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        [data-theme="light"] .carousel-slide {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translateX(0) scale(1) rotateY(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .carousel-slide.prev {
+            transform: translateX(-60px) scale(0.9) rotateY(-10deg);
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .carousel-logo {
+            width: 220px;
+            margin-bottom: 2rem;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
+        }
+
+        .carousel-mockup {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+            height: 200px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-caption h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .carousel-caption p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .carousel-icon {
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            opacity: 0.6;
-            animation: float 10s infinite alternate ease-in-out;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(236, 72, 153, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.1);
         }
 
-        .blob-1 {
-            top: -10%;
-            left: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+        .carousel-indicators {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 20;
         }
 
-        .blob-2 {
-            bottom: -20%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
-            animation-delay: -5s;
+        .carousel-indicators .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(148, 163, 184, 0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-indicators .dot:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+
+        .carousel-indicators .dot.active {
+            width: 28px;
+            background: var(--blue-main);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        .main-logo-hero {
+            width: 250px;
+            height: auto;
+            z-index: 10;
+            filter: drop-shadow(0 0 30px rgba(56, 189, 248, 0.4));
+            animation: float 6s ease-in-out infinite;
         }
 
         @keyframes float {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
             }
 
             100% {
-                transform: translate(50px, 50px) scale(1.1);
-            }
-        }
-
-        /* Navbar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background: rgba(15, 23, 42, 0.5);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            text-decoration: none;
-            color: white;
-        }
-
-        .logo {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 10px var(--primary-glow));
-            transition: transform 0.3s;
-        }
-
-        .logo-container:hover .logo {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .logo-text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            background: linear-gradient(90deg, var(--text-main), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--primary);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        header {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 5%;
-            margin-top: 60px;
-        }
-
-        h1 {
-            font-size: 4.5rem;
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
-            animation: slideUp 1s ease-out;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-            animation: slideUp 1s ease-out 0.2s backwards;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 1.5rem;
-            animation: slideUp 1s ease-out 0.4s backwards;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--bg-dark);
-            box-shadow: 0 0 20px var(--primary-glow);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px var(--primary-glow);
-            background: #7dd3fc;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text-main);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(5px);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: rgba(56, 189, 248, 0.1);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 5rem 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            position: relative;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 2.5rem;
-            backdrop-filter: blur(10px);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: default;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(56, 189, 248, 0.3);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-main);
-        }
-
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        /* Animations */
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 3rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .cta-group {
-                flex-direction: column;
-                width: 100%;
-                max-width: 300px;
-            }
-
-            .btn {
-                width: 100%;
+                transform: translateY(0px);
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-
-    <nav>
-        <a href="#" class="logo-container">
-            <img src="logo.png" alt="SmartSteth Logo" class="logo" id="header-logo"
-                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><path d=\'M50 10C27.9 10 10 27.9 10 50s17.9 40 40 40 40-17.9 40-40S72.1 10 50 10zm0 72c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32z\' fill=\'%2338bdf8\'/><path d=\'M68.5 39.5L46.8 61.2c-1.6 1.6-4.1 1.6-5.7 0l-9.6-9.6c-1.6-1.6-1.6-4.1 0-5.7 1.6-1.6 4.1-1.6 5.7 0l6.8 6.8 18.8-18.8c1.6-1.6 4.1-1.6 5.7 0 1.5 1.5 1.5 4 .1 5.6z\' fill=\'%23ec4899\'/></svg>'">
-            <span class="logo-text">SmartSteth</span>
-        </a>
-        <div class="nav-links">
-            <a href="#pocetna">Početna</a>
-            <a href="#prednosti">Prednosti</a>
-            <a href="smartsteth-izvestaj.html">Kompanijski Izveštaj</a>
+    <!-- ===== Navigation ===== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="logo.png" alt="SmartSteth Logo" class="nav-logo-img">
+                <span>Smart<span class="accent" style="color: #38bdf8;">Steth</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Prednosti</a></li>
+                <li><a href="#technology">Tehnologija</a></li>
+                <li><a href="#algorithms">AI Modeli</a></li>
+                <li><a href="igrica.html" class="nav-cta" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 600;">🎮 Igra</a></li>
+                <li><a href="smartsteth-izvestaj.html" class="nav-cta"
+                        style="background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 600;">📄
+                        Izveštaj</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Promeni temu">
+                <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="Meni">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <header id="pocetna">
-        <h1>Veštačka Inteligencija u Službi Tvog Srca</h1>
-        <p class="subtitle">Pametni digitalni stetoskop koji u realnom vremenu snima, analizira i prepoznaje
-            nepravilnosti u radu srca pomoću najnaprednijih neuronskih mreža.</p>
-        <div class="cta-group">
-            <a href="smartsteth-izvestaj.html" class="btn btn-primary">Pogledaj Izveštaj Projekta</a>
-            <a href="SmartSteth_Kompanijski_Izvestaj.pdf" class="btn btn-outline" target="_blank">Preuzmi PDF</a>
+    <!-- ===== Hero Section ===== -->
+    <header id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-glow hero-glow-1"
+            style="background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);"></div>
+        <div class="hero-glow hero-glow-2"
+            style="background: radial-gradient(circle, rgba(236, 72, 153, 0.1), transparent 70%);"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>
+                    <span class="hero-line">Veštačka Inteligencija</span>
+                    <span class="hero-line gradient-text"
+                        style="background: linear-gradient(135deg, #e0f2fe, #38bdf8); -webkit-background-clip: text;">u
+                        službi tvog srca</span>
+                </h1>
+                <p class="hero-description">
+                    Pametni digitalni stetoskop koji u realnom vremenu snima, analizira i prepoznaje nepravilnosti u
+                    radu srca pomoću najnaprednijih neuronskih mreža.
+                </p>
+                <div class="hero-actions">
+                    <a href="smartsteth-izvestaj.html" class="btn btn-primary"
+                        style="background: #0284c7; color: white;">
+                        <span>Pogledaj Izveštaj</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </a>
+                    <a href="SmartSteth_Kompanijski_Izvestaj.pdf" target="_blank" class="btn btn-secondary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                        <span>Preuzmi PDF</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value">PyTorch</span>
+                        <span class="stat-label">Modeli</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">&lt;2<span class="stat-unit">s</span></span>
+                        <span class="stat-label">Kašnjenje obrade</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">MFCC</span>
+                        <span class="stat-label">Analiza zvuka</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-showcase">
+
+                    <div class="hero-carousel">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide active">
+                            <div class="carousel-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#e0f2fe"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                                </svg>
+                            </div>
+                            <div class="carousel-caption">
+                                <h3>Digitalni Stetoskop</h3>
+                                <p>Digitalizacija klasičnog pregleda i snimanje u hodu.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="carousel-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#38bdf8"
+                                    stroke-width="1.5">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                                </svg>
+                            </div>
+                            <div class="carousel-caption">
+                                <h3>Precizan Prikaz</h3>
+                                <p>Vizuelizacija svakog otkucaja na računaru i pametnom telefonu.</p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide">
+                            <img src="C:\Users\ciric\.gemini\antigravity\brain\0aee4166-1d5f-4d08-90fb-1d596e7e49ca\steth_ui_mockup_1772278489701.png"
+                                alt="App Mockup" class="carousel-mockup">
+                            <div class="carousel-caption">
+                                <h3>AI Detekcija</h3>
+                                <p>Analiza EKG-a i automatizovano prepoznavanje šumova srca.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-indicators">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Skroluj dole</span>
         </div>
     </header>
 
-    <section class="features" id="prednosti">
-        <div class="feature-card">
-            <div class="feature-icon">🧠</div>
-            <h3>Moćni AI Modeli</h3>
-            <p>Koristimo PyTorch konvolutivne neuronske mreže (CNN) za ekstrakciju MFCC karakteristika iz zvuka, što
-                omogućava trenutnu i tačnu klasifikaciju srčanog ritma.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Obrada Uživo</h3>
-            <p>Naši specijalni "bandpass" filteri (20-150 Hz) odbacuju ambijentalni šum i omogućavaju dijagnostiku u
-                realnom vremenu sa manje od 2 sekunde kašnjenja.</p>
-        </div>
-
-        <div class="feature-card">
-            <div class="feature-icon">🩺</div>
-            <h3>Pristupačna Prevencija</h3>
-            <p>Tradicionalni digitalni stetoskopi koštaju stotine evra. SmartSteth košta delić te cene, i svako ga može
-                koristiti kod kuće, transformišući PC u naprednu dijagnostičku mašinu.</p>
+    <!-- ===== Features Section ===== -->
+    <section id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag" style="color: #38bdf8;">Prednosti</span>
+                <h2>Inovativna rešenja za <span class="gradient-text">preventivu</span></h2>
+                <p>Digitalizacija klasičnog stetoskopa uz moć dubokog učenja omogućava detekciju problema mnogo ranije.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card feature-card-large" data-aos="fade-up">
+                    <div class="feature-icon fi-fall">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2L12 22M12 22L5 15M12 22L19 15" />
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <h3>Moćni AI Modeli (PyTorch CNN)</h3>
+                    <p>Koristimo prilagođene konvolutivne neuronske mreže (CNN) zasnovane na PyTorch-u za ekstrakciju
+                        MFCC karakteristika iz zvuka, što omogućava trenutnu i pouzdanu klasifikaciju srčanog ritma.</p>
+                    <div class="feature-phases">
+                        <div class="phase">
+                            <span class="phase-num">1</span>
+                            <span>Zvučni Signal<br><small>Stetoskop</small></span>
+                        </div>
+                        <div class="phase-arrow">→</div>
+                        <div class="phase">
+                            <span class="phase-num">2</span>
+                            <span>MFCC<br><small>Spektrogram</small></span>
+                        </div>
+                        <div class="phase-arrow">→</div>
+                        <div class="phase">
+                            <span class="phase-num">3</span>
+                            <span>Analiza<br><small>CNN Model</small></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon fi-heart">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                            <polyline points="2 17 12 22 22 17" />
+                            <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                    </div>
+                    <h3>Obrada Uživo</h3>
+                    <p>Naši specijalni &quot;bandpass&quot; filteri učestano čiste signal (20-150 Hz), smanjujući šum i
+                        ambijentalnu buku za manje od 2 sekunde kašnjenja.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon fi-ui">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="16" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                        </svg>
+                    </div>
+                    <h3>Pristupačna Prevencija</h3>
+                    <p>Tradicionalni digitalni stetoskopi su preskupi. SmartSteth transformiše običan PC i jeftin senzor
+                        u profesionalnu dijagnostičku mašinu koja spašava stotine evra.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon fi-sms">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <line x1="9" y1="3" x2="9" y2="21" />
+                        </svg>
+                    </div>
+                    <h3>Deskriptivna Analitika</h3>
+                    <p>Aplikacija nudi jasan uvid u rad srca pacijenta, omogućavajući prikaz otkucaja po po minuti i
+                        kategoriju stanja u kojoj se srce nalazi.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon fi-sim">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        </svg>
+                    </div>
+                    <h3>Brzo Povezivanje</h3>
+                    <p>Koristite standardne i pristupačne mikrofone/stetoskope sa USB/Audio priključkom. Softver
+                        automatski prepoznaje ulaz bez dodatnih drajvera.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon fi-ble">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h3>Lokalno i Privatno</h3>
+                    <p>Sva analiza audio signala dešava se lokalno na vašem kompjuteru bez potrebe za stalnom
+                        internetskom vezom, čuvajući tako intimnost pacijenta.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <p>SmartSteth &copy; 2026. Učenička Kompanija za Regionalno Takmičenje. Junior Achievement Serbia.</p>
+    <!-- ===== Mission Section ===== -->
+    <section id="mission">
+        <div class="section-container">
+            <div class="mission-layout">
+                <div class="mission-image-wrap" data-aos="fade-right">
+                    <img src="logo.png" alt="Značaj rane dijagnoze" class="mission-image"
+                        style="background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.1); padding: 40px;">
+                    <div class="mission-image-badge" style="background: rgba(2, 132, 199, 0.9);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        <span>Briga o zdravlju</span>
+                    </div>
+                </div>
+                <div class="mission-content" data-aos="fade-left">
+                    <span class="section-tag" style="color: #ec4899;">Misija</span>
+                    <h2>Dostupna dijagnostika za <span class="gradient-text"
+                            style="background: linear-gradient(135deg, #fce7f3, #ec4899); -webkit-background-clip: text;">svako
+                            srce</span></h2>
+                    <p class="mission-description">Rano otkrivanje nepravilnosti srčanog ritma može sprečiti ozbiljne
+                        komplikacije. SmartSteth cilja da napredne medicinske uređaje učini dostupnim svima,
+                        pretvarajući običan hardver u moćan dijagnostički alat pomoću modernog softvera.</p>
+                    <div class="mission-stats">
+                        <div class="mission-stat">
+                            <div class="mission-stat-value">X<span class="mission-stat-unit">x</span></div>
+                            <div class="mission-stat-label">Pristupačnije rešenje od komercijalnih digitalnih stetoskopa
+                            </div>
+                        </div>
+                        <div class="mission-stat">
+                            <div class="mission-stat-value">AI<span class="mission-stat-unit">+</span></div>
+                            <div class="mission-stat-label">Model učen na hiljadama kardioloških snimaka</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Technology Section ===== -->
+    <section id="technology">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag" style="color: #38bdf8;">Tehnologija</span>
+                <h2>Sledeća generacija <span class="gradient-text">analize zvuka</span></h2>
+                <p>Naš platforma je izgrađena koristeći Python i vodeće open-source framework-ove za maksimalnu tačnost
+                    i performanse.</p>
+            </div>
+            <div class="tech-showcase">
+                <div class="tech-image-wrap" data-aos="fade-right"
+                    style="display: flex; justify-content: center; align-items: center; background: var(--bg-card); border-radius: 20px; padding: 2rem;">
+                    <svg width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1">
+                        <path d="M12 2L12 22M12 22L5 15M12 22L19 15" />
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                    <div class="tech-image-glow"
+                        style="background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);"></div>
+                </div>
+                <div class="tech-details" data-aos="fade-left">
+                    <div class="tech-item">
+                        <div class="tech-item-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>PyTorch Framework</h4>
+                            <p>Moduli neuronskih mreža implementirani i trenirani u PyTorch ekosistemu radi visokog
+                                nivoa fleksibilnosti i optimizacije na desktop platformama.</p>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-item-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Librosa Audio Procesiranje</h4>
+                            <p>Efikasna ekstrakcija akustičkih karakteristika (MFCC, Mel-spektrogrami) kako bi se
+                                olakšao posao klasifikacionim mrežama.</p>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-item-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Desktop UI</h4>
+                            <p>Lagani i moderni GUI za korisnike na računarima koji pruža trenutne rezultate bez strme
+                                krive učenja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Algorithms Section ===== -->
+    <section id="algorithms">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag" style="color: #ec4899;">Algoritmi</span>
+                <h2>Matematika iza <span class="gradient-text"
+                        style="background: linear-gradient(135deg, #fce7f3, #ec4899); -webkit-background-clip: text;">veštačke
+                        inteligencije</span></h2>
+                <p>U srži SmartSteth rešenja nalaze se decenijska matematička pravila ukrštena sa najmodernijim dubokim
+                    učenjem.</p>
+            </div>
+            <div class="algo-grid">
+                <div class="algo-card" data-aos="fade-up">
+                    <div class="algo-header">
+                        <div class="algo-icon algo-icon-fft"
+                            style="background: rgba(236, 72, 153, 0.1); color: #ec4899;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                        </div>
+                        <h3>Procesiranje Zvuka (MFCC)</h3>
+                    </div>
+                    <div class="algo-body">
+                        <p>Zvučni signali u sirovom formatu sadrže mnogo "buke". Upotrebom Mel-frequency cepstral
+                            koeficijenata ističemo ključne frekvencije srca.</p>
+                        <div class="algo-specs">
+                            <div class="algo-spec">
+                                <span class="spec-label">Opseg filtera</span>
+                                <span class="spec-value">20-150 Hz</span>
+                            </div>
+                            <div class="algo-spec">
+                                <span class="spec-label">Veličina prozora</span>
+                                <span class="spec-value">400 ms</span>
+                            </div>
+                            <div class="algo-spec">
+                                <span class="spec-label">Broj koeficijenata</span>
+                                <span class="spec-value">13 do 40</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="algo-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="algo-header">
+                        <div class="algo-icon algo-icon-fall"
+                            style="background: rgba(56, 189, 248, 0.1); color: #38bdf8;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                                <polyline points="2 17 12 22 22 17" />
+                            </svg>
+                        </div>
+                        <h3>Klasifikacija (CNN)</h3>
+                    </div>
+                    <div class="algo-body">
+                        <p>Konvolutivna mreža analizira formirani spektrogram srca kao sliku. Ovaj pristup dramatično
+                            povećava šansu za uočavanje suptilnih anomalija u ritmu.</p>
+                        <div class="algo-specs">
+                            <div class="algo-spec">
+                                <span class="spec-label">Arhitektura mreže</span>
+                                <span class="spec-value">Preučeni ResNet / Custom CNN</span>
+                            </div>
+                            <div class="algo-spec">
+                                <span class="spec-label">Aktivaciona funkcija</span>
+                                <span class="spec-value">ReLU + Softmax</span>
+                            </div>
+                            <div class="algo-spec">
+                                <span class="spec-label">Rezultat</span>
+                                <span class="spec-value">Kategorija stanja</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact / Footer ===== -->
+    <footer id="contact">
+        <div class="footer-glow"
+            style="background: radial-gradient(ellipse, rgba(56, 189, 248, 0.08), transparent 70%);"></div>
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="SmartSteth" class="footer-logo-img">
+                        <span>Smart<span class="accent" style="color: #38bdf8;">Steth</span></span>
+                    </div>
+                    <p>Pametni digitalni stetoskop baziran na Veštačkoj Inteligenciji za pomoć u prevenciji i lečenju.
+                    </p>
+                </div>
+                <div class="footer-links-group">
+                    <h5>Navigacija</h5>
+                    <ul>
+                        <li><a href="#features">Prednosti</a></li>
+                        <li><a href="#technology">Tehnologija</a></li>
+                        <li><a href="#algorithms">Algoritmi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h5>Dokumentacija</h5>
+                    <ul>
+                        <li><a href="smartsteth-izvestaj.html" style="color: #38bdf8; font-weight: 600;">📄 Izveštaj
+                                Projekta</a></li>
+                        <li><a href="SmartSteth_Kompanijski_Izvestaj.pdf" target="_blank"
+                                style="color: #38bdf8; font-weight: 600;">🖨️ PDF Kompanijski Izveštaj</a></li>
+                        <li><a href="SmartSteth_Izvestaj.pdf" target="_blank">PDF Izveštaj</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h5>Tehnologije</h5>
+                    <ul>
+                        <li><a href="https://pytorch.org/" target="_blank">PyTorch</a></li>
+                        <li><a href="https://librosa.org/" target="_blank">Librosa</a></li>
+                        <li><a href="#" target="_blank">Python</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartSteth. Učenička Kompanija za Regionalno Takmičenje. Junior Achievement Serbia.</p>
+                <p class="footer-built">Izgrađen sa 🩻 za zdravlja i sigurnost</p>
+            </div>
+        </div>
     </footer>
 
-    <script>
-        // Add subtle parallax effect
-        document.addEventListener('mousemove', (e) => {
-            const blobs = document.querySelectorAll('.blob');
-            const x = e.clientX / window.innerWidth;
-            const y = e.clientY / window.innerHeight;
-
-            blobs[0].style.transform = `translate(${x * 30}px, ${y * 30}px)`;
-            blobs[1].style.transform = `translate(${x * -40}px, ${y * -40}px)`;
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
